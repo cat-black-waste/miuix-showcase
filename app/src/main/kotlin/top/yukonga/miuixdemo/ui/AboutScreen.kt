@@ -22,14 +22,13 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.basic.Check
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.theme.ThemeController
 
 @Composable
 fun AboutScreen(
     padding: PaddingValues,
-    controller: ThemeController,
+    mode: ColorSchemeMode,
+    onModeChange: (ColorSchemeMode) -> Unit,
 ) {
-    val mode = controller.colorSchemeMode
 
     Column(
         modifier = Modifier
@@ -47,30 +46,30 @@ fun AboutScreen(
             BasicComponent(
                 title = "跟随系统",
                 summary = "随系统的深浅色设置切换",
-                onClick = { controller.colorSchemeMode = ColorSchemeMode.System },
+                onClick = { onModeChange(ColorSchemeMode.System) },
                 endActions = {
                     if (mode == ColorSchemeMode.System) {
-                        Icon(imageVector = MiuixIcons.Check, contentDescription = null)
+                        Icon(imageVector = MiuixIcons.Basic.Check, contentDescription = null)
                     }
                 },
             )
             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
             BasicComponent(
                 title = "浅色",
-                onClick = { controller.colorSchemeMode = ColorSchemeMode.Light },
+                onClick = { onModeChange(ColorSchemeMode.Light) },
                 endActions = {
                     if (mode == ColorSchemeMode.Light) {
-                        Icon(imageVector = MiuixIcons.Check, contentDescription = null)
+                        Icon(imageVector = MiuixIcons.Basic.Check, contentDescription = null)
                     }
                 },
             )
             HorizontalDivider(modifier = Modifier.padding(start = 16.dp))
             BasicComponent(
                 title = "深色",
-                onClick = { controller.colorSchemeMode = ColorSchemeMode.Dark },
+                onClick = { onModeChange(ColorSchemeMode.Dark) },
                 endActions = {
                     if (mode == ColorSchemeMode.Dark) {
-                        Icon(imageVector = MiuixIcons.Check, contentDescription = null)
+                        Icon(imageVector = MiuixIcons.Basic.Check, contentDescription = null)
                     }
                 },
             )

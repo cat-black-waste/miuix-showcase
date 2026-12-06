@@ -119,7 +119,7 @@ fun HomeScreen(
                     onClick = onShowGlassSheet,
                     endActions = {
                         Icon(
-                            imageVector = MiuixIcons.ArrowRight,
+                            imageVector = MiuixIcons.Basic.ArrowRight,
                             contentDescription = null,
                         )
                     },

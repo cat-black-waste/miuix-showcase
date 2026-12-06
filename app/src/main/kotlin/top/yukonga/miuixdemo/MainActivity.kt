@@ -4,7 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.theme.ThemeController
@@ -15,9 +18,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val controller = remember { ThemeController(ColorSchemeMode.System) }
+            // ThemeController 的属性都是只读的，切换模式靠重建控制器
+            var mode by remember { mutableStateOf(ColorSchemeMode.System) }
+            val controller = remember(mode) { ThemeController(mode) }
             MiuixTheme(controller = controller) {
-                MiuixShowcaseApp(controller)
+                MiuixShowcaseApp(
+                    mode = mode,
+                    onModeChange = { mode = it },
+                )
             }
         }
     }

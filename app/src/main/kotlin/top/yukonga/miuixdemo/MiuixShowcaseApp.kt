@@ -33,8 +33,8 @@ import top.yukonga.miuix.kmp.icon.extended.Home
 import top.yukonga.miuix.kmp.icon.extended.Info
 import top.yukonga.miuix.kmp.overlay.OverlayBottomSheet
 import top.yukonga.miuix.kmp.overlay.OverlayDialog
+import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.theme.ThemeController
 import top.yukonga.miuixdemo.ui.AboutScreen
 import top.yukonga.miuixdemo.ui.GlassScreen
 import top.yukonga.miuixdemo.ui.HomeScreen
@@ -42,7 +42,10 @@ import top.yukonga.miuixdemo.ui.HomeScreen
 private val tabTitles = listOf("组件", "玻璃", "关于")
 
 @Composable
-fun MiuixShowcaseApp(controller: ThemeController) {
+fun MiuixShowcaseApp(
+    mode: ColorSchemeMode,
+    onModeChange: (ColorSchemeMode) -> Unit,
+) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
     var showDialog by rememberSaveable { mutableStateOf(false) }
     var showPlainSheet by rememberSaveable { mutableStateOf(false) }
@@ -66,7 +69,7 @@ fun MiuixShowcaseApp(controller: ThemeController) {
                 NavigationBarItem(
                     selected = selectedTab == 1,
                     onClick = { selectedTab = 1 },
-                    icon = MiuixIcons.Sidebar,
+                    icon = MiuixIcons.Basic.Sidebar,
                     label = "玻璃",
                 )
                 NavigationBarItem(
@@ -99,7 +102,8 @@ fun MiuixShowcaseApp(controller: ThemeController) {
 
                     else -> AboutScreen(
                         padding = innerPadding,
-                        controller = controller,
+                        mode = mode,
+                        onModeChange = onModeChange,
                     )
                 }
             }
